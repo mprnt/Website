@@ -72,7 +72,7 @@ export default function HomePage() {
                     <Icon name="arrow" className="w-5 h-5 text-text-muted group-hover:text-primary group-hover:translate-x-1 transition-all" />
                   </span>
                   <span className="block mt-3 font-bold text-text">I want to print</span>
-                  <span className="block text-sm text-text-muted">See how it works in 6 steps</span>
+                  <span className="block text-sm text-text-muted">See how it works in 8 steps</span>
                 </Link>
                 <Link
                   href="/for-businesses"

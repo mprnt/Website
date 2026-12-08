@@ -19,7 +19,7 @@ export interface Category {
   faqs: Faq[];
 }
 
-// Answers follow what the product actually does today (the six-step flow and the
+// Answers follow what the product actually does today (the eight-step flow and the
 // print settings in the QR app) and what the MPRNT Terms & Privacy Policy say.
 // Nothing here should promise more than those two sources.
 export const CATEGORIES: Category[] = [
@@ -39,7 +39,7 @@ export const CATEGORIES: Category[] = [
       },
       {
         q: 'How does printing work, step by step?',
-        a: 'Six steps, all on your phone: scan the QR code, upload your document, choose your print settings, review the order, pay, and collect your pages. Printing starts as soon as your payment is confirmed, and your phone shows the job status while it runs.',
+        a: 'Eight steps, all on your phone: scan the QR code, upload your files, arrange them, preview the pages, choose your print settings, review the order, pay, and collect your pages. Printing starts as soon as your payment is confirmed, and your phone shows the job moving from queued to printing to ready.',
         link: { href: '/how-it-works', label: 'See the full walkthrough' },
       },
       {
@@ -48,7 +48,7 @@ export const CATEGORIES: Category[] = [
       },
       {
         q: 'Which files can I print, and how large can they be?',
-        a: 'PDF, PNG and JPEG files up to 10 MB. It is worth opening the file on your phone first to check it looks right, because what you upload is what gets printed.',
+        a: 'PDF, PNG and JPEG files, up to 25 MB each and up to 10 files in one order. Preview your pages before you pay, because what you upload is what gets printed.',
       },
     ],
   },
@@ -56,11 +56,19 @@ export const CATEGORIES: Category[] = [
     id: 'printing',
     title: 'Printing & settings',
     icon: 'sliders',
-    blurb: 'Colour, copies, page range, paper size and sides.',
+    blurb: 'Paper, colour, copies, page range and sides.',
     faqs: [
       {
         q: 'What print settings can I choose?',
-        a: 'Colour or black & white, the number of copies, the page range, paper size (A4 or Letter), orientation, and single- or double-sided printing. Available options can differ between locations, because they depend on the printer at that shop or station.',
+        a: 'The paper (for example A4 plain, A4 glossy or A4 matte), colour or black & white, the number of copies, the page range, orientation, and single- or double-sided printing. Only the choices that the printer at that shop or station can make are offered, so the list can differ between locations.',
+      },
+      {
+        q: 'Can I print several files together?',
+        a: 'Yes. Add up to 10 files in one order, arrange them in the order you want, and preview every page before you choose settings. They print as one job, one after another.',
+      },
+      {
+        q: 'Can I print an ID card, front and back on one page?',
+        a: 'Yes. If you add exactly two photos, MPRNT asks whether they are the front and back of an ID card. It then prints both sides on one sheet at the true card size, so the printout matches the physical card.',
       },
       {
         q: 'Can I print double-sided?',
@@ -92,7 +100,7 @@ export const CATEGORIES: Category[] = [
     faqs: [
       {
         q: 'How much does printing cost?',
-        a: `The standard rate is ${BW} per page for black & white and ${COLOR} per page for colour. Partner locations can set their own rates, so treat those as a guide — the exact total for your order is always shown on your phone before you pay.`,
+        a: `The standard rate for plain A4 is ${BW} per page for black & white and ${COLOR} per page for colour. Glossy and matte papers, and partner locations, can have their own rates, so treat these as a guide. The exact total for your order is confirmed by the kiosk and shown on your phone before you pay.`,
       },
       {
         q: 'How is my total calculated?',
@@ -137,7 +145,7 @@ export const CATEGORIES: Category[] = [
       },
       {
         q: 'My file will not upload.',
-        a: 'Check that the file is under 10 MB and is a PDF, PNG or JPEG, and that your phone still has a working connection. Each scan opens a time-limited session, so if yours has expired, scan the QR code again and start over.',
+        a: 'Check that each file is under 25 MB and is a PDF, PNG or JPEG, that you have not gone past 10 files, and that your phone still has a working connection. If a connection drops, the upload is retried for you. Each scan opens a time-limited session, so if yours has expired, scan the QR code again and start over.',
       },
       {
         q: 'The QR code will not scan, or the printer looks offline.',

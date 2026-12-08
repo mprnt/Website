@@ -5,12 +5,14 @@ import { Icon, type IconName } from './Icons';
 import { PRICING, calculatePrice, formatRupees } from '@/lib/pricing';
 
 export const DEMO_STEPS: { title: string; caption: string; icon: IconName }[] = [
-  { title: 'Scan the QR', caption: 'Point your phone camera at the MPRNT QR at the shop or station.', icon: 'qr' },
-  { title: 'Upload', caption: 'Pick a PDF or image straight from your phone - no app, no sign-up.', icon: 'upload' },
-  { title: 'Choose settings', caption: 'Colour or B&W, copies, page range, paper size, orientation and sides. The price updates live.', icon: 'sliders' },
-  { title: 'Review order', caption: 'Check your document, settings and total. Nothing changes once you pay.', icon: 'check' },
-  { title: 'Pay', caption: 'UPI, card or wallet. You see the exact total before paying.', icon: 'wallet' },
-  { title: 'Collect', caption: 'The printer starts instantly. Pick up your pages - files are auto-deleted.', icon: 'printer' },
+  { title: 'Scan the QR', caption: 'Point your phone camera at the MPRNT QR at the shop or station. No app to install.', icon: 'qr' },
+  { title: 'Upload', caption: 'Add up to 10 PDFs or photos at once, up to 25 MB each. Files are sent in the background.', icon: 'upload' },
+  { title: 'Arrange', caption: 'Set the print order by dragging, or print two photos as one ID card on one sheet.', icon: 'sliders' },
+  { title: 'Preview', caption: 'See every page before you choose settings. If something is wrong, go back and fix it.', icon: 'paper' },
+  { title: 'Choose settings', caption: 'Paper, colour, copies, page range and sides. Only what this location\'s printer can do is offered.', icon: 'sliders' },
+  { title: 'Review', caption: 'The kiosk confirms your price. Check the order and total. Nothing changes after payment.', icon: 'check' },
+  { title: 'Pay', caption: 'Pay by UPI, card or wallet. Your order is sent to the printer only once payment succeeds.', icon: 'wallet' },
+  { title: 'Track & collect', caption: 'Watch the job go from queued to printing to ready, then collect your prints from the output tray.', icon: 'printer' },
 ];
 
 // Shared demo order, so Settings and Review always agree.
@@ -20,10 +22,10 @@ const BW = formatRupees(PRICING.bwPerPage);
 const COLOR = formatRupees(PRICING.colorPerPage);
 
 const ORDER = [
+  ['Paper', 'A4 plain'],
   ['Colour', 'B&W'],
   ['Copies', '1'],
   ['Page range', `All (${DEMO_PAGES})`],
-  ['Paper size', 'A4'],
   ['Orientation', 'Portrait'],
   ['Sides', 'Single'],
 ] as const;
@@ -71,31 +73,80 @@ function Screen({ step }: { step: number }) {
     case 1:
       return (
         <div className="h-full flex flex-col gap-2">
-          <div className="text-xs font-bold text-text">Upload document</div>
-          <div className="rounded-xl border-2 border-dashed border-primary/40 bg-primary/5 flex flex-col items-center justify-center py-5">
-            <Icon name="upload" className="w-6 h-6 text-primary" />
-            <div className="text-[10px] text-text-muted mt-1">PDF, PNG or JPG</div>
+          <div className="text-xs font-bold text-text">Upload documents</div>
+          <div className="rounded-xl border-2 border-dashed border-primary/40 bg-primary/5 flex flex-col items-center justify-center py-3">
+            <Icon name="upload" className="w-5 h-5 text-primary" />
+            <div className="text-[10px] text-text-muted mt-1">Add more files · up to 10</div>
           </div>
-          <div className="rounded-xl bg-surface-secondary border border-border p-2.5">
-            <div className="flex items-center gap-2">
+          <div className="text-[10px] font-semibold text-text-muted">2 files added · {DEMO_PAGES} pages in total</div>
+          {[
+            ['Assignment_final.pdf', '9 pages · 1.8 MB'],
+            ['Lab_report.pdf', '3 pages · 0.6 MB'],
+          ].map(([name, meta]) => (
+            <div key={name} className="rounded-xl bg-surface-secondary border border-border p-2 flex items-center gap-2">
               <div className="w-7 h-9 rounded bg-error/15 text-error text-[8px] font-black flex items-center justify-center">PDF</div>
               <div className="flex-1 min-w-0">
-                <div className="text-[11px] font-semibold text-text truncate">Assignment_final.pdf</div>
-                <div className="text-[9px] text-text-muted">12 pages · 1.8 MB</div>
+                <div className="text-[11px] font-semibold text-text truncate">{name}</div>
+                <div className="text-[9px] text-text-muted">{meta}</div>
               </div>
               <Icon name="check" className="w-4 h-4 text-success" />
             </div>
-            <div className="mt-2 h-1 rounded-full bg-border overflow-hidden">
-              <div className="h-full bg-primary origin-left" style={{ animation: 'progress-fill 1.6s ease-out both' }} />
-            </div>
-          </div>
+          ))}
+          <div className="mt-auto rounded-lg bg-primary text-white text-[11px] font-bold text-center py-2.5">Continue</div>
         </div>
       );
     case 2:
       return (
         <div className="h-full flex flex-col gap-2">
+          <div className="text-xs font-bold text-text">Arrange</div>
+          {['Assignment_final.pdf', 'Lab_report.pdf'].map((name, i) => (
+            <div key={name} className="flex items-center gap-2 rounded-lg bg-surface-secondary border border-border px-2 py-2">
+              <span className="text-[9px] font-black text-text-muted w-3">{i + 1}</span>
+              <span className="flex-1 min-w-0 text-[10px] font-semibold text-text truncate">{name}</span>
+              <span className="text-[10px] text-text-muted">⋮⋮</span>
+            </div>
+          ))}
+          <div className="mt-1 rounded-xl border border-primary/30 bg-primary/5 p-2.5">
+            <div className="text-[10px] font-bold text-text">Two photos. Is this an ID card?</div>
+            <div className="text-[9px] text-text-muted mt-0.5">Front and back on one sheet, at true card size.</div>
+            <div className="mt-2 inline-flex rounded-md bg-primary text-white text-[9px] font-bold px-2 py-1">Print as ID card</div>
+          </div>
+          <div className="mt-auto rounded-lg bg-primary text-white text-[11px] font-bold text-center py-2.5">Preview your print</div>
+        </div>
+      );
+    case 3:
+      return (
+        <div className="h-full flex flex-col gap-2">
+          <div className="text-xs font-bold text-text">Preview · {DEMO_PAGES} pages</div>
+          <div className="grid grid-cols-3 gap-1.5">
+            {Array.from({ length: 6 }, (_, i) => (
+              <div key={i} className="rounded-md bg-white border border-border p-1.5 aspect-[3/4] flex flex-col gap-1">
+                <div className="h-0.5 bg-border rounded" />
+                <div className="h-0.5 bg-border rounded w-3/4" />
+                <div className="h-0.5 bg-border rounded w-5/6" />
+                <div className="mt-auto text-[7px] text-text-muted text-right">{i + 1}</div>
+              </div>
+            ))}
+          </div>
+          <div className="text-[9px] text-text-muted text-center">+ {DEMO_PAGES - 6} more pages</div>
+          <div className="mt-auto rounded-lg bg-primary text-white text-[11px] font-bold text-center py-2.5">Choose settings</div>
+        </div>
+      );
+    case 4:
+      return (
+        <div className="h-full flex flex-col gap-2">
           <div className="text-xs font-bold text-text">Print settings</div>
-          <div className="grid grid-cols-2 gap-1.5">
+          <div className="flex flex-wrap gap-1">
+            {['A4 plain', 'A4 glossy', 'A3 plain'].map((p, i) => (
+              <span
+                key={p}
+                className={`rounded-md px-1.5 py-1 text-[9px] font-semibold border ${i === 0 ? 'border-2 border-primary bg-primary/10 text-text' : 'border-border text-text-muted'}`}
+              >
+                {p}
+              </span>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 gap-1.5">
             <div className="rounded-lg border-2 border-primary bg-primary/10 px-2 py-1.5 flex items-center gap-1.5">
               <span className="w-3.5 h-3.5 rounded-full bg-text flex-shrink-0" />
               <span>
@@ -103,14 +154,8 @@ function Screen({ step }: { step: number }) {
                 <span className="block text-[9px] text-text-muted">{BW} / page</span>
               </span>
             </div>
-            <div className="rounded-lg border border-border px-2 py-1.5 flex items-center gap-1.5">
-              <span className="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-accent via-error to-primary flex-shrink-0" />
-              <span>
-                <span className="block text-[10px] font-semibold text-text leading-tight">Colour</span>
-                <span className="block text-[9px] text-text-muted">{COLOR} / page</span>
-              </span>
-            </div>
           </div>
+          <div className="text-[9px] text-text-muted">Colour is not on this paper at this location.</div>
           <div className="flex items-center justify-between gap-2">
             <span className="text-[10px] text-text-muted">Copies</span>
             <div className="flex items-center gap-2">
@@ -120,9 +165,8 @@ function Screen({ step }: { step: number }) {
             </div>
           </div>
           <Segmented label="Page range" options={['All (12)', 'Custom']} />
-          <Segmented label="Paper size" options={['A4', 'Letter']} />
           <Segmented label="Orientation" options={['Portrait', 'Landscape']} />
-          <Segmented label="Sides" options={['Single', 'Double']} />
+          <Segmented label="Sides" options={['Single']} />
           <div className="mt-auto flex items-center justify-between rounded-lg bg-primary/10 px-2.5 py-2">
             <span>
               <span className="block text-[9px] text-text-muted">Estimated cost</span>
@@ -132,17 +176,10 @@ function Screen({ step }: { step: number }) {
           </div>
         </div>
       );
-    case 3:
+    case 5:
       return (
         <div className="h-full flex flex-col gap-2">
           <div className="text-xs font-bold text-text">Review &amp; confirm</div>
-          <div className="flex items-center gap-2 rounded-lg bg-surface-secondary border border-border p-2">
-            <div className="w-6 h-8 rounded bg-error/15 text-error text-[7px] font-black flex items-center justify-center">PDF</div>
-            <div className="min-w-0">
-              <div className="text-[10px] font-semibold text-text truncate">Assignment_final.pdf</div>
-              <div className="text-[9px] text-text-muted">12 pages · 1.8 MB</div>
-            </div>
-          </div>
           <div className="rounded-lg bg-surface-secondary border border-border px-2.5 py-1.5">
             <div className="flex items-center justify-between mb-0.5">
               <span className="text-[10px] font-bold text-text">Print settings</span>
@@ -156,9 +193,7 @@ function Screen({ step }: { step: number }) {
             ))}
           </div>
           <div className="rounded-lg bg-primary/10 px-2.5 py-1.5">
-            <div className="flex justify-between text-[9px] text-text-muted">
-              <span>{BW} × {DEMO_PAGES} pages × 1 copy</span>
-            </div>
+            <div className="text-[9px] font-semibold text-success">✓ Price confirmed by the kiosk</div>
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-semibold text-text">Total</span>
               <span className="text-sm font-black text-primary">{DEMO_TOTAL}</span>
@@ -169,7 +204,7 @@ function Screen({ step }: { step: number }) {
           </div>
         </div>
       );
-    case 4:
+    case 6:
       return (
         <div className="h-full flex flex-col gap-2">
           <div className="text-xs font-bold text-text">Pay {DEMO_TOTAL}</div>
@@ -194,30 +229,41 @@ function Screen({ step }: { step: number }) {
           </div>
         </div>
       );
-    default:
+    case 7:
       return (
-        <div className="h-full flex flex-col items-center justify-center text-center">
-          <div className="relative w-24 h-20">
-            <div className="absolute inset-x-3 top-0 h-6 rounded-t-md bg-border" />
-            <div className="absolute inset-x-0 top-5 h-10 rounded-lg bg-text/80" />
-            <div className="absolute left-5 right-5 top-12 h-12 overflow-hidden">
-              <div className="animate-paper h-full rounded-sm bg-white border border-border shadow-sm p-1.5 space-y-1">
-                <div className="h-0.5 bg-border rounded" />
-                <div className="h-0.5 bg-border rounded w-3/4" />
-                <div className="h-0.5 bg-border rounded w-5/6" />
+        <div className="h-full flex flex-col">
+          <div className="text-xs font-bold text-text text-center">Your job</div>
+          <div className="mt-3 flex flex-col items-center">
+            <div className="relative w-20 h-16">
+              <div className="absolute inset-x-2 top-0 h-5 rounded-t-md bg-border" />
+              <div className="absolute inset-x-0 top-4 h-8 rounded-lg bg-text/80" />
+              <div className="absolute left-4 right-4 top-9 h-9 overflow-hidden">
+                <div className="animate-paper h-full rounded-sm bg-white border border-border shadow-sm p-1 space-y-1">
+                  <div className="h-0.5 bg-border rounded" />
+                  <div className="h-0.5 bg-border rounded w-3/4" />
+                </div>
               </div>
             </div>
+            <div className="mt-3 text-xs font-bold text-text">Printing your document</div>
+            <div className="text-[10px] text-text-muted">{DEMO_PAGES} pages · 1 copy</div>
           </div>
-          <div className="mt-6 text-xs font-bold text-text">Printing…</div>
-          <div className="text-[10px] text-text-muted">Page 7 of 12</div>
-          <div className="w-full mt-3 h-1.5 rounded-full bg-border overflow-hidden">
-            <div className="h-full bg-success origin-left" style={{ animation: 'progress-fill 3s ease-in-out both' }} />
+          <div className="mt-4 space-y-1.5">
+            {['Paid', 'Queued', 'Preparing', 'Printing', 'Ready'].map((label, i) => (
+              <div key={label} className="flex items-center gap-2">
+                <span className={`w-4 h-4 rounded-full text-[8px] font-bold flex items-center justify-center ${i < 3 ? 'bg-primary text-white' : i === 3 ? 'bg-primary/20 text-primary ring-2 ring-primary/40' : 'bg-border text-text-muted'}`}>
+                  {i < 3 ? '✓' : i + 1}
+                </span>
+                <span className={`text-[10px] ${i <= 3 ? 'font-semibold text-text' : 'text-text-muted'}`}>{label}</span>
+              </div>
+            ))}
           </div>
-          <div className="mt-3 inline-flex items-center gap-1 text-[10px] font-semibold text-success">
+          <div className="mt-auto inline-flex items-center justify-center gap-1 text-[10px] font-semibold text-success">
             <Icon name="trash" className="w-3 h-3" /> File deleted after printing
           </div>
         </div>
       );
+    default:
+      return null;
   }
 }
 
@@ -338,47 +384,71 @@ export function PhoneDemo({ withSteps = false, className = '' }: PhoneDemoProps)
     );
   }
 
+  const active = DEMO_STEPS[step];
+  const next = () => goTo((step + 1) % DEMO_STEPS.length);
+  const prev = () => goTo((step - 1 + DEMO_STEPS.length) % DEMO_STEPS.length);
+
+  // One compact layout at every width: a step strip on top, then the phone beside the
+  // active step's text (stacked on small screens). Nothing grows with the step count.
   return (
-    <div ref={rootRef} className={`grid lg:grid-cols-[1fr_auto] gap-12 lg:gap-20 items-center ${className}`}>
-      <ol className="space-y-2 order-2 lg:order-1">
+    <div ref={rootRef} className={`flex flex-col gap-6 ${className}`}>
+      <ol className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:overflow-visible" aria-label="Walkthrough steps">
         {DEMO_STEPS.map((s, i) => {
-          const active = i === step;
+          const isActive = i === step;
           return (
-            <li key={s.title}>
+            <li key={s.title} className="shrink-0">
               <button
                 type="button"
                 onClick={() => goTo(i)}
-                className={`w-full text-left flex gap-4 rounded-2xl p-4 sm:p-5 border transition-all ${
-                  active ? 'bg-surface border-primary/40 shadow-lg shadow-primary/5' : 'border-transparent hover:bg-surface/60'
+                aria-current={isActive ? 'step' : undefined}
+                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+                  isActive ? 'border-primary bg-primary text-white' : 'border-border bg-surface text-text-muted hover:text-text'
                 }`}
               >
-                <span
-                  className={`flex-shrink-0 w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${
-                    active ? 'bg-primary text-white' : 'bg-primary/10 text-primary'
-                  }`}
-                >
-                  <Icon name={s.icon} className="w-5 h-5" />
-                </span>
-                <span className="flex-1 min-w-0">
-                  <span className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-text-muted">0{i + 1}</span>
-                    <span className="font-bold text-text">{s.title}</span>
-                  </span>
-                  <span className={`block text-sm text-text-muted leading-relaxed transition-all ${active ? 'mt-1 max-h-24 opacity-100' : 'max-h-0 opacity-0 overflow-hidden'}`}>
-                    {s.caption}
-                  </span>
-                  {active && (
-                    <span className="block mt-3 h-0.5 rounded-full bg-border overflow-hidden">
-                      <span className="block h-full bg-primary origin-left" style={{ transform: `scaleX(${progress})` }} />
-                    </span>
-                  )}
-                </span>
+                <span className="font-black tabular-nums">{i + 1}</span>
+                {s.title}
               </button>
             </li>
           );
         })}
       </ol>
-      <div className="order-1 lg:order-2 pb-6">{phone}</div>
+
+      <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+        <div className="order-2 text-center lg:order-1 lg:text-left">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
+            Step {step + 1} of {DEMO_STEPS.length}
+          </div>
+          <div className="mt-3 flex items-center justify-center gap-3 lg:justify-start">
+            <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-primary text-white">
+              <Icon name={active.icon} className="h-5 w-5" />
+            </span>
+            <h3 className="text-2xl font-extrabold text-text">{active.title}</h3>
+          </div>
+          <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-text-muted lg:mx-0">{active.caption}</p>
+
+          <div className="mt-5 h-1 overflow-hidden rounded-full bg-border max-w-md mx-auto lg:mx-0" aria-hidden="true">
+            <div className="h-full origin-left bg-primary" style={{ transform: `scaleX(${progress})` }} />
+          </div>
+
+          <div className="mt-5 flex items-center justify-center gap-3 lg:justify-start">
+            <button
+              type="button"
+              onClick={prev}
+              className="rounded-full border border-border px-4 py-2 text-sm font-semibold text-text hover:border-primary/50"
+            >
+              ← Previous
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-dark"
+            >
+              Next →
+            </button>
+          </div>
+        </div>
+        <div className="order-1 flex justify-center lg:order-2">{phone}</div>
+      </div>
     </div>
   );
 }

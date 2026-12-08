@@ -9,16 +9,16 @@ import { FlowDiagram, ModelArt } from '@/components/site/Diagrams';
 import { pageMetadata } from '@/lib/seo';
 
 const settings: { icon: IconName; title: string; body: string }[] = [
-  { icon: 'paper', title: 'PDF, PNG & JPG', body: 'Upload documents or photos straight from your phone storage or cloud apps.' },
-  { icon: 'sliders', title: 'Colour or B&W', body: 'Pick colour mode, page range and number of copies.' },
-  { icon: 'wallet', title: 'Pay your way', body: 'UPI, debit/credit cards and wallets - the total is shown before you pay.' },
-  { icon: 'bolt', title: 'Starts instantly', body: 'Once payment succeeds the job is sent straight to the printer.' },
+  { icon: 'paper', title: 'Up to 10 files', body: 'PDF, PNG and JPG, up to 25 MB each. Put them in print order, or print two photos as one ID card on one sheet.' },
+  { icon: 'sliders', title: 'Paper, colour & sides', body: 'You only see the paper, colour, copies and sides that this location\'s printer can do, with its own price.' },
+  { icon: 'wallet', title: 'Pay your way', body: 'UPI, debit/credit cards and wallets. The kiosk confirms your total before you pay, and nothing changes after payment.' },
+  { icon: 'bolt', title: 'Track it live', body: 'Your phone follows the job from queued to printing to ready, and your files are deleted once printing is complete.' },
 ];
 
 export const metadata: Metadata = pageMetadata({
   path: '/how-it-works',
   title: 'How It Works',
-  description: 'Scan the QR, upload from your phone, pick colour or B&W, pay by UPI or card, and collect your prints. No app, no sign-up.',
+  description: 'Scan the QR, upload up to 10 files, arrange and preview them, choose your settings, pay by UPI or card, and track your prints. No app, no sign-up.',
 });
 
 export default function HowItWorksPage() {
@@ -38,7 +38,7 @@ export default function HowItWorksPage() {
             </Reveal>
             <Reveal delay={80}>
               <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-text leading-[1.04]">
-                Six steps from your phone <span className="text-primary">to paper.</span>
+                Eight steps from your phone <span className="text-primary">to paper.</span>
               </h1>
             </Reveal>
             <Reveal delay={160}>
