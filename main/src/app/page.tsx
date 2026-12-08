@@ -128,7 +128,7 @@ export default function HomePage() {
         {/* ---------------- Venue marquee ---------------- */}
         <section className="border-y border-border bg-surface-secondary py-5 overflow-hidden" aria-label="Where MPRNT fits">
           <div className="flex w-max animate-marquee gap-10 pr-10">
-            {[...venues, ...venues].map((v, i) => (
+            {[...venues, ...venues, ...venues].map((v, i) => (
               <span key={i} className="flex items-center gap-3 text-sm font-semibold text-text-muted whitespace-nowrap">
                 <span className="w-1.5 h-1.5 rounded-full bg-primary/60" />
                 {v}

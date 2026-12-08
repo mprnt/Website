@@ -338,9 +338,14 @@ button {
 }
 
 @keyframes marquee {
-  to { transform: translateX(-50%); }
+  to { transform: translateX(-33.3333%); }
 }
 .animate-marquee { animation: marquee 32s linear infinite; }
+/* Three copies of the venue list; the loop moves exactly one copy, so the track always covers the pane.
+   Reduced-motion users get the same loop: the global rule above would otherwise play it once and leave a gap. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation-duration: 32s !important; animation-iteration-count: infinite !important; }
+}
 
 /* Subtle dotted grid used behind hero / diagrams */
 .bg-grid {
